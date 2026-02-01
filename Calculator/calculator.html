@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Compact Calculator</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Segoe UI", sans-serif;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(135deg, #1f1c2c, #928dab);
+}
+
+.calculator {
+  width: 340px;
+  background: rgba(255,255,255,0.12);
+  backdrop-filter: blur(16px);
+  border-radius: 22px;
+  padding: 20px;
+  box-shadow: 0 25px 45px rgba(0,0,0,0.4);
+}
+
+.display {
+  height: 65px;
+  background: rgba(0,0,0,0.6);
+  border-radius: 14px;
+  padding: 12px;
+  font-size: 28px;
+  text-align: right;
+  color: #e0e0ff;
+  margin-bottom: 12px;
+  overflow-x: auto;
+}
+
+.buttons {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+}
+
+button {
+  padding: 12px;
+  border: none;
+  border-radius: 10px;
+  font-size: 17px;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+/* COLORS */
+.number {
+  background: #3b82f6;
+  color: white;
+}
+
+.operator {
+  background: #a78bfa;
+  color: black;
+}
+
+.equal {
+  background: linear-gradient(135deg, #22c55e, #4ade80);
+  color: black;
+  grid-column: span 2;
+  font-weight: bold;
+}
+
+.clear {
+  background: #fb7185;
+  color: black;
+  font-weight: bold;
+}
+
+.backspace {
+  background: #64748b;
+  color: white;
+  font-weight: bold;
+}
+
+button:hover {
+  transform: scale(1.03);
+}
+</style>
+</head>
+
+<body>
+
+<div class="calculator">
+  <div class="display" id="display">0</div>
+
+  <div class="buttons">
+    <button class="clear" onclick="clearDisplay()">C</button>
+    <button class="backspace" onclick="backspace()">⌫</button>
+    <button class="number" onclick="appendDot()">.</button>
+    <button class="operator" onclick="appendOperator('*')">×</button>
+
+    <button class="number" onclick="appendNumber('9')">9</button>
+    <button class="number" onclick="appendNumber('8')">8</button>
+    <button class="number" onclick="appendNumber('7')">7</button>
+    <button class="operator" onclick="appendOperator('+')">+</button>
+
+    <button class="number" onclick="appendNumber('6')">6</button>
+    <button class="number" onclick="appendNumber('5')">5</button>
+    <button class="number" onclick="appendNumber('4')">4</button>
+    <button class="operator" onclick="appendOperator('/')">÷</button>
+
+    <button class="number" onclick="appendNumber('3')">3</button>
+    <button class="number" onclick="appendNumber('2')">2</button>
+    <button class="number" onclick="appendNumber('1')">1</button>
+    <button class="operator" onclick="appendOperator('-')">−</button>
+
+    <button class="number" onclick="appendNumber('0')">0</button>
+    <button class="equal" onclick="calculate()">=</button>
+  </div>
+</div>
+
+<script>
+const display = document.getElementById("display");
+let currentInput = "";
+let operatorUsed = false;
+
+function appendNumber(num) {
+  if (currentInput === "0") currentInput = "";
+  currentInput += num;
+  operatorUsed = false;
+  updateDisplay();
+}
+
+function appendOperator(op) {
+  if (currentInput === "" || operatorUsed) return;
+  currentInput += op;
+  operatorUsed = true;
+  updateDisplay();
+}
+
+function appendDot() {
+  const parts = currentInput.split(/[\+\-\*\/]/);
+  if (!parts[parts.length - 1].includes(".")) {
+    currentInput += ".";
+    updateDisplay();
+  }
+}
+
+function backspace() {
+  currentInput = currentInput.slice(0, -1);
+  updateDisplay();
+}
+
+function clearDisplay() {
+  currentInput = "";
+  updateDisplay();
+}
+
+function calculate() {
+  try {
+    const result = Function(`"use strict"; return (${currentInput})`)();
+    currentInput = result.toString();
+    updateDisplay();
+  } catch {
+    display.textContent = "Error";
+    setTimeout(clearDisplay, 1000);
+  }
+}
+
+function updateDisplay() {
+  display.textContent = currentInput || "0";
+}
+</script>
+</body>
+</html>

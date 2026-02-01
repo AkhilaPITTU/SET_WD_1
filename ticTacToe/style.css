@@ -1,0 +1,109 @@
+:root {
+  background-color: linear-gradient(to left,rgb(164, 44, 80),rgb(215, 215, 77));
+  --card:rgba(6, 29, 69, 0.996);
+  --border:rgba(177, 82, 82, 0.255);
+  --text: #ffffff;
+  --accent: rgb(52, 207, 111);
+}
+
+* {
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+body {
+  margin: 0;
+  height: 100vh;
+  background: var(--bg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text);
+}
+
+.app {
+  background: var(--card);
+  border-radius: 20px;
+  padding: 25px;
+  width: 350px;
+  backdrop-filter: blur(15px);
+  box-shadow: 0 25px 60px rgba(189, 69, 65, 0.5);
+  text-align: center;
+}
+
+h1 {
+  margin-bottom: 10px;
+  letter-spacing: 2px;
+}
+
+.mode-buttons {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 15px;
+}
+
+.mode-buttons button {
+  flex: 1;
+  padding: 8px;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--text);
+  cursor: pointer;
+}
+
+.mode-buttons button.active {
+  background: var(--accent);
+  color:gainsboro;
+}
+
+.status {
+  margin: 10px 0;
+  font-size: 1.1rem;
+}
+
+.board {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin: 15px 0;
+}
+
+.cell {
+  aspect-ratio: 1;
+  background: rgba(135, 35, 123, 0.205);
+  border-radius: 12px;
+  font-size: 2.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.cell:hover {
+  background: #1995ae7b;
+}
+
+.cell.win {
+  background: var(--accent);
+  color: #000;
+}
+
+.reset {
+  margin-top: 10px;
+  width: 100%;
+  padding: 10px;
+  background: var(--accent);
+  border: none;
+  border-radius: 10px;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+@media (max-width: 400px) {
+  .app {
+    width: 90%;
+  }
+}

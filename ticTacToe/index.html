@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Tic Tac Toe | Modern UI</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="app">
+  <h1>TIC TAC TOE</h1>
+
+  <div class="mode-buttons">
+    <button id="pvp" class="active">Player vs Player</button>
+    <button id="cpu">Vs Computer</button>
+  </div>
+
+  <div class="status" id="status">Player X's turn</div>
+
+  <div class="board" id="board"></div>
+
+  <button class="reset" onclick="resetGame()">Restart Game</button>
+</div>
+<script src="script.js"></script>
+</body>
+</html>

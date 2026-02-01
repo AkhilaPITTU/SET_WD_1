@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Stopwatch</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="watch-wrapper">
+
+  <!-- Left Belt -->
+  <div class="belt left-belt"></div>
+
+  <!-- Watch Dial -->
+  <div class="container watch">
+    <h1>⏱ Stopwatch</h1>
+
+    <div class="timer" id="display">00:00:00</div>
+
+    <div class="buttons">
+      <button class="start" onclick="start()">Start</button>
+      <button class="pause" onclick="pause()">Pause</button>
+    </div>
+
+    <div class="buttons">
+      <button class="lap" onclick="lap()">Lap</button>
+      <button class="reset" onclick="reset()">Reset</button>
+    </div>
+
+    <ul class="laps" id="laps"></ul>
+  </div>
+
+  <!-- Right Belt -->
+  <div class="belt right-belt"></div>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

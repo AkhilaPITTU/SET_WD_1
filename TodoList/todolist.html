@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Elegant To-Do App</title>
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:"Inter","Segoe UI",sans-serif;
+}
+
+body{
+  min-height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background:
+    radial-gradient(circle at top left,#eef2ff,#f8fafc 40%),
+    radial-gradient(circle at bottom right,#e0e7ff,#ffffff 45%);
+}
+
+.container{
+  width:380px;
+  padding:28px;
+  border-radius:22px;
+  background:rgba(255,255,255,0.65);
+  backdrop-filter:blur(20px);
+  box-shadow:0 25px 50px rgba(0,0,0,0.08);
+  display:none;
+  animation:fade 0.4s ease;
+}
+
+.container.active{display:block;}
+
+@keyframes fade{
+  from{opacity:0; transform:scale(0.96);}
+  to{opacity:1; transform:scale(1);}
+}
+
+h2{
+  text-align:center;
+  margin-bottom:22px;
+  color:#1e293b;
+  font-weight:600;
+}
+
+input{
+  width:100%;
+  padding:14px;
+  margin:10px 0;
+  border-radius:14px;
+  border:1px solid #e5e7eb;
+  outline:none;
+  font-size:14px;
+}
+
+input:focus{
+  border-color:#6366f1;
+  box-shadow:0 0 0 3px rgba(99,102,241,0.15);
+}
+
+button{
+  width:100%;
+  padding:14px;
+  border:none;
+  border-radius:14px;
+  font-size:15px;
+  font-weight:600;
+  cursor:pointer;
+  transition:0.3s;
+}
+
+.btn-primary{
+  background:linear-gradient(135deg,#6366f1,#4f46e5);
+  color:#fff;
+}
+
+.btn-secondary{
+  background:#f1f5f9;
+  color:#334155;
+}
+
+.btn-danger{
+  background:#fee2e2;
+  color:#b91c1c;
+}
+
+button:hover{transform:translateY(-2px);}
+
+ul{
+  list-style:none;
+  margin-top:18px;
+  max-height:260px;
+  overflow-y:auto;
+}
+
+li{
+  background:#fff;
+  padding:14px;
+  border-radius:16px;
+  margin-bottom:10px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  box-shadow:0 10px 20px rgba(0,0,0,0.05);
+}
+
+li span{
+  cursor:pointer;
+  color:#334155;
+}
+
+li.completed span{
+  text-decoration:line-through;
+  color:#94a3b8;
+}
+
+.actions button{
+  width:auto;
+  padding:6px 10px;
+  font-size:12px;
+  border-radius:10px;
+}
+
+.toast{
+  position:fixed;
+  bottom:40px;
+  left:50%;
+  transform:translateX(-50%);
+  padding:14px 22px;
+  border-radius:16px;
+  background:#1e293b;
+  color:#fff;
+  opacity:0;
+  transition:0.4s;
+}
+
+.toast.show{
+  opacity:1;
+  bottom:60px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container" id="signupBox">
+  <h2>Create Account</h2>
+  <input id="suUser" placeholder="Username">
+  <input id="suPass" type="password" placeholder="Password">
+  <button class="btn-primary" onclick="signup()">Sign Up</button>
+  <button class="btn-secondary" onclick="showLogin()">Already have an account?</button>
+</div>
+
+<div class="container" id="loginBox">
+  <h2>Welcome Back</h2>
+  <input id="liUser" placeholder="Username">
+  <input id="liPass" type="password" placeholder="Password">
+  <button class="btn-primary" onclick="login()">Login</button>
+  <button class="btn-secondary" onclick="showSignup()">Create new account</button>
+</div>
+
+<div class="container" id="todoBox">
+  <h2>✨ My Tasks</h2>
+  <input id="taskInput" placeholder="Add a new task">
+  <button class="btn-primary" onclick="addTask()">Add Task</button>
+  <ul id="taskList"></ul>
+  <button class="btn-danger" onclick="logout()">Logout</button>
+</div>
+
+<div id="toast" class="toast"></div>
+
+<script>
+const signupBox=document.getElementById("signupBox");
+const loginBox=document.getElementById("loginBox");
+const todoBox=document.getElementById("todoBox");
+const taskList=document.getElementById("taskList");
+
+function showToast(msg,ok=true){
+  const t=document.getElementById("toast");
+  t.textContent=msg;
+  t.style.background=ok?"#1e293b":"#991b1b";
+  t.classList.add("show");
+  setTimeout(()=>t.classList.remove("show"),2000);
+}
+
+function showSignup(){
+  signupBox.classList.add("active");
+  loginBox.classList.remove("active");
+  todoBox.classList.remove("active");
+}
+
+function showLogin(){
+  loginBox.classList.add("active");
+  signupBox.classList.remove("active");
+  todoBox.classList.remove("active");
+}
+
+function showTodo(){
+  todoBox.classList.add("active");
+  signupBox.classList.remove("active");
+  loginBox.classList.remove("active");
+}
+
+function signup(){
+  if(!suUser.value||!suPass.value) return showToast("Fill all fields",false);
+  localStorage.setItem("user",JSON.stringify({u:suUser.value,p:suPass.value}));
+  showToast("Account created");
+  showLogin();
+}
+
+function login(){
+  const user=JSON.parse(localStorage.getItem("user"));
+  if(!user) return showToast("Please sign up first",false);
+  if(liUser.value===user.u && liPass.value===user.p){
+    localStorage.setItem("loggedIn","true");
+    loadTasks();
+    showTodo();
+    showToast("Login successful");
+  }else showToast("Invalid credentials",false);
+}
+
+function logout(){
+  localStorage.setItem("loggedIn","false");
+  showLogin();
+  showToast("Logged out");
+}
+
+function addTask(){
+  if(!taskInput.value) return showToast("Enter a task",false);
+  createTask(taskInput.value);
+  saveTasks();
+  taskInput.value="";
+}
+
+function createTask(text,done=false){
+  const li=document.createElement("li");
+  if(done) li.classList.add("completed");
+  li.innerHTML=`
+    <span onclick="toggleTask(this)">${text}</span>
+    <div class="actions">
+      <button class="btn-secondary" onclick="editTask(this)">Edit</button>
+      <button class="btn-danger" onclick="deleteTask(this)">Del</button>
+    </div>`;
+  taskList.appendChild(li);
+}
+
+function toggleTask(el){
+  el.parentElement.classList.toggle("completed");
+  saveTasks();
+}
+
+function editTask(btn){
+  const s=btn.parentElement.previousElementSibling;
+  const t=prompt("Edit task",s.textContent);
+  if(t) s.textContent=t;
+  saveTasks();
+}
+
+function deleteTask(btn){
+  btn.parentElement.parentElement.remove();
+  saveTasks();
+}
+
+function saveTasks(){
+  const tasks=[];
+  document.querySelectorAll("li").forEach(li=>{
+    tasks.push({
+      text:li.querySelector("span").textContent,
+      done:li.classList.contains("completed")
+    });
+  });
+  localStorage.setItem("tasks",JSON.stringify(tasks));
+}
+
+function loadTasks(){
+  taskList.innerHTML="";
+  (JSON.parse(localStorage.getItem("tasks"))||[])
+    .forEach(t=>createTask(t.text,t.done));
+}
+
+(localStorage.getItem("loggedIn")==="true") ? (loadTasks(),showTodo()) : showSignup();
+</script>
+
+</body>
+</html>
